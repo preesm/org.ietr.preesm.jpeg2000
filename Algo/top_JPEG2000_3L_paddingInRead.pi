@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+    <graph edgedefault="directed">
+        <data key="name">top_JPEG2000_3L_paddingInRead</data>
+        <node expr="HEIGHT_N_LEVELS" id="Y_HEIGHT" kind="param"/>
+        <node expr="WIDTH_N_LEVELS" id="Y_WIDTH" kind="param"/>
+        <node expr="1920" id="WIDTH" kind="param"/>
+        <node expr="1080" id="HEIGHT" kind="param"/>
+        <node expr="HEIGHT_N_LEVELS/2" id="UV_HEIGHT" kind="param"/>
+        <node expr="WIDTH_N_LEVELS/2" id="UV_WIDTH" kind="param"/>
+        <node expr="0" id="ID" kind="param"/>
+        <node expr="0" id="Q_PARAM" kind="param"/>
+        <node expr="3" id="Level" kind="param"/>
+        <node expr="WIDTH + (Power2Level - (WIDTH%Power2Level)) % Power2Level" id="WIDTH_N_LEVELS" kind="param"/>
+        <node expr="HEIGHT + (Power2Level - (HEIGHT%Power2Level)) % Power2Level" id="HEIGHT_N_LEVELS" kind="param"/>
+        <node expr="2^(Level+1)" id="Power2Level" kind="param"/>
+        <node expr="2" id="NbSlice" kind="param"/>
+        <node id="yuvRead" kind="actor">
+            <data key="graph_desc">Code/include/yuvRead.h</data>
+            <loop name="readYUV_Padding">
+                <param direction="IN" isConfig="true" name="width" type="int"/>
+                <param direction="IN" isConfig="true" name="height" type="int"/>
+                <param direction="IN" isConfig="true" name="WIDTH_N_LEVELS" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT_N_LEVELS" type="int"/>
+                <param direction="OUT" isConfig="false" name="y" type="unsigned char"/>
+                <param direction="OUT" isConfig="false" name="u" type="unsigned char"/>
+                <param direction="OUT" isConfig="false" name="v" type="unsigned char"/>
+            </loop>
+            <init name="initReadYUV">
+                <param direction="IN" isConfig="true" name="width" type="int"/>
+                <param direction="IN" isConfig="true" name="height" type="int"/>
+            </init>
+            <port kind="cfg_input" name="width"/>
+            <port kind="cfg_input" name="height"/>
+            <port kind="cfg_input" name="HEIGHT_N_LEVELS"/>
+            <port kind="cfg_input" name="WIDTH_N_LEVELS"/>
+            <port annotation="WRITE_ONLY" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS" kind="output" name="y"/>
+            <port annotation="WRITE_ONLY" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS/4" kind="output" name="u"/>
+            <port annotation="WRITE_ONLY" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS/4" kind="output" name="v"/>
+        </node>
+        <node id="uchar_to_float_y" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="uchar_to_float">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="unsigned char"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="WRITE_ONLY" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="yuvDisplay" kind="actor">
+            <data key="graph_desc">Code/include/yuvDisplay.h</data>
+            <loop name="yuvDisplay_Padding">
+                <param direction="IN" isConfig="true" name="id" type="int"/>
+                <param direction="IN" isConfig="true" name="width" type="int"/>
+                <param direction="IN" isConfig="true" name="height" type="int"/>
+                <param direction="IN" isConfig="true" name="WIDTH_N_LEVELS" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT_N_LEVELS" type="int"/>
+                <param direction="IN" isConfig="false" name="y" type="unsigned char"/>
+                <param direction="IN" isConfig="false" name="u" type="unsigned char"/>
+                <param direction="IN" isConfig="false" name="v" type="unsigned char"/>
+            </loop>
+            <init name="yuvDisplayInit">
+                <param direction="IN" isConfig="true" name="id" type="int"/>
+                <param direction="IN" isConfig="true" name="width" type="int"/>
+                <param direction="IN" isConfig="true" name="height" type="int"/>
+            </init>
+            <port kind="cfg_input" name="id"/>
+            <port kind="cfg_input" name="width"/>
+            <port kind="cfg_input" name="height"/>
+            <port kind="cfg_input" name="WIDTH_N_LEVELS"/>
+            <port kind="cfg_input" name="HEIGHT_N_LEVELS"/>
+            <port annotation="NONE" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS" kind="input" name="y"/>
+            <port annotation="NONE" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS/4" kind="input" name="u"/>
+            <port annotation="NONE" expr="WIDTH_N_LEVELS*HEIGHT_N_LEVELS/4" kind="input" name="v"/>
+        </node>
+        <node id="uchar_to_float_u" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="uchar_to_float">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="unsigned char"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="uchar_to_float_v" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="uchar_to_float">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="unsigned char"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="float_to_uchar_u" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="float_to_uchar">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="unsigned char"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="float_to_uchar_v" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="float_to_uchar">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="unsigned char"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="float_to_uchar_y" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="float_to_uchar">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="unsigned char"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="Y_broadcast" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="Y_broadcast_2" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="U_broadcast" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="U_broadcast_2" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="V_broadcast" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="V_broadcast_2" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out1"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out2"/>
+        </node>
+        <node id="waveletLevel1" kind="actor">
+            <data key="graph_desc">Algo/levels/waveletlevel_N-2.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_u"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_v"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in_y"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="output" name="out_u"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="output" name="out_v"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_y"/>
+        </node>
+        <node id="PSNR" kind="actor">
+            <data key="graph_desc">Code/include/top.h</data>
+            <loop name="PSNR">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="in_read_y" type="float"/>
+                <param direction="IN" isConfig="false" name="in_jpeg_y" type="float"/>
+                <param direction="IN" isConfig="false" name="in_read_u" type="float"/>
+                <param direction="IN" isConfig="false" name="in_jpeg_u" type="float"/>
+                <param direction="IN" isConfig="false" name="in_read_v" type="float"/>
+                <param direction="IN" isConfig="false" name="in_jpeg_v" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in_read_y"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in_jpeg_y"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_read_u"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_jpeg_u"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_read_v"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT/4" kind="input" name="in_jpeg_v"/>
+        </node>
+        <edge kind="fifo" source="yuvRead" sourceport="y" target="uchar_to_float_y" targetport="input" type="unsigned char"/>
+        <edge kind="fifo" source="yuvRead" sourceport="u" target="uchar_to_float_u" targetport="input" type="unsigned char"/>
+        <edge kind="fifo" source="yuvRead" sourceport="v" target="uchar_to_float_v" targetport="input" type="unsigned char"/>
+        <edge kind="fifo" source="uchar_to_float_v" sourceport="output" target="V_broadcast" targetport="input" type="float"/>
+        <edge kind="fifo" source="float_to_uchar_u" sourceport="output" target="yuvDisplay" targetport="u" type="unsigned char"/>
+        <edge kind="fifo" source="float_to_uchar_v" sourceport="output" target="yuvDisplay" targetport="v" type="unsigned char"/>
+        <edge kind="fifo" source="float_to_uchar_y" sourceport="output" target="yuvDisplay" targetport="y" type="unsigned char"/>
+        <edge kind="fifo" source="uchar_to_float_y" sourceport="output" target="Y_broadcast" targetport="input" type="float"/>
+        <edge kind="fifo" source="Y_broadcast" sourceport="out2" target="PSNR" targetport="in_read_y" type="float"/>
+        <edge kind="fifo" source="Y_broadcast_2" sourceport="out1" target="float_to_uchar_y" targetport="input" type="float"/>
+        <edge kind="fifo" source="Y_broadcast_2" sourceport="out2" target="PSNR" targetport="in_jpeg_y" type="float"/>
+        <edge kind="fifo" source="uchar_to_float_u" sourceport="output" target="U_broadcast" targetport="input" type="float"/>
+        <edge kind="fifo" source="U_broadcast" sourceport="out2" target="PSNR" targetport="in_read_u" type="float"/>
+        <edge kind="fifo" source="U_broadcast_2" sourceport="out1" target="float_to_uchar_u" targetport="input" type="float"/>
+        <edge kind="fifo" source="U_broadcast_2" sourceport="out2" target="PSNR" targetport="in_jpeg_u" type="float"/>
+        <edge kind="fifo" source="V_broadcast" sourceport="out2" target="PSNR" targetport="in_read_v" type="float"/>
+        <edge kind="fifo" source="V_broadcast_2" sourceport="out1" target="float_to_uchar_v" targetport="input" type="float"/>
+        <edge kind="fifo" source="V_broadcast_2" sourceport="out2" target="PSNR" targetport="in_jpeg_v" type="float"/>
+        <edge kind="fifo" source="U_broadcast" sourceport="out1" target="waveletLevel1" targetport="in_u" type="float"/>
+        <edge kind="fifo" source="V_broadcast" sourceport="out1" target="waveletLevel1" targetport="in_v" type="float"/>
+        <edge kind="fifo" source="Y_broadcast" sourceport="out1" target="waveletLevel1" targetport="in_y" type="float"/>
+        <edge kind="fifo" source="waveletLevel1" sourceport="out_u" target="U_broadcast_2" targetport="input" type="float"/>
+        <edge kind="fifo" source="waveletLevel1" sourceport="out_v" target="V_broadcast_2" targetport="input" type="float"/>
+        <edge kind="fifo" source="waveletLevel1" sourceport="out_y" target="Y_broadcast_2" targetport="input" type="float"/>
+        <edge kind="dependency" source="Y_WIDTH" target="uchar_to_float_y" targetport="WIDTH"/>
+        <edge kind="dependency" source="Y_HEIGHT" target="uchar_to_float_y" targetport="HEIGHT"/>
+        <edge kind="dependency" source="ID" target="yuvDisplay" targetport="id"/>
+        <edge kind="dependency" source="UV_WIDTH" target="uchar_to_float_u" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="uchar_to_float_u" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="uchar_to_float_v" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="uchar_to_float_v" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="float_to_uchar_u" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="float_to_uchar_u" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="float_to_uchar_v" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="float_to_uchar_v" targetport="HEIGHT"/>
+        <edge kind="dependency" source="Y_WIDTH" target="float_to_uchar_y" targetport="WIDTH"/>
+        <edge kind="dependency" source="Y_HEIGHT" target="float_to_uchar_y" targetport="HEIGHT"/>
+        <edge kind="dependency" source="Y_WIDTH" target="Y_broadcast" targetport="WIDTH"/>
+        <edge kind="dependency" source="Y_HEIGHT" target="Y_broadcast" targetport="HEIGHT"/>
+        <edge kind="dependency" source="Y_WIDTH" target="Y_broadcast_2" targetport="WIDTH"/>
+        <edge kind="dependency" source="Y_HEIGHT" target="Y_broadcast_2" targetport="HEIGHT"/>
+        <edge kind="dependency" source="Y_WIDTH" target="PSNR" targetport="WIDTH"/>
+        <edge kind="dependency" source="Y_HEIGHT" target="PSNR" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="U_broadcast" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="U_broadcast" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="U_broadcast_2" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="U_broadcast_2" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="V_broadcast" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="V_broadcast" targetport="HEIGHT"/>
+        <edge kind="dependency" source="UV_WIDTH" target="V_broadcast_2" targetport="WIDTH"/>
+        <edge kind="dependency" source="UV_HEIGHT" target="V_broadcast_2" targetport="HEIGHT"/>
+        <edge kind="dependency" source="Q_PARAM" target="waveletLevel1" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="HEIGHT" target="HEIGHT_N_LEVELS"/>
+        <edge kind="dependency" source="WIDTH" target="WIDTH_N_LEVELS"/>
+        <edge kind="dependency" source="Level" target="Power2Level"/>
+        <edge kind="dependency" source="Power2Level" target="HEIGHT_N_LEVELS"/>
+        <edge kind="dependency" source="Power2Level" target="WIDTH_N_LEVELS"/>
+        <edge kind="dependency" source="HEIGHT_N_LEVELS" target="Y_HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT_N_LEVELS" target="UV_HEIGHT"/>
+        <edge kind="dependency" source="WIDTH_N_LEVELS" target="UV_WIDTH"/>
+        <edge kind="dependency" source="WIDTH_N_LEVELS" target="Y_WIDTH"/>
+        <edge kind="dependency" source="WIDTH_N_LEVELS" target="waveletLevel1" targetport="WIDTH"/>
+        <edge kind="dependency" source="HEIGHT_N_LEVELS" target="waveletLevel1" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="yuvRead" targetport="height"/>
+        <edge kind="dependency" source="WIDTH" target="yuvRead" targetport="width"/>
+        <edge kind="dependency" source="HEIGHT" target="yuvDisplay" targetport="height"/>
+        <edge kind="dependency" source="WIDTH" target="yuvDisplay" targetport="width"/>
+        <edge kind="dependency" source="HEIGHT_N_LEVELS" target="yuvRead" targetport="HEIGHT_N_LEVELS"/>
+        <edge kind="dependency" source="WIDTH_N_LEVELS" target="yuvRead" targetport="WIDTH_N_LEVELS"/>
+        <edge kind="dependency" source="WIDTH_N_LEVELS" target="yuvDisplay" targetport="WIDTH_N_LEVELS"/>
+        <edge kind="dependency" source="HEIGHT_N_LEVELS" target="yuvDisplay" targetport="HEIGHT_N_LEVELS"/>
+    </graph>
+</graphml>

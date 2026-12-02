@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+    <graph edgedefault="directed">
+        <data key="name">waveletlevel_N-1</data>
+        <node defaultValue="960" id="WIDTH" kind="cfg_in_iface"/>
+        <node defaultValue="540" id="HEIGHT" kind="cfg_in_iface"/>
+        <node id="Q_PARAM" kind="cfg_in_iface"/>
+        <node expr="Q_PARAM*0.1" id="New_qparam" kind="param"/>
+        <node expr="WIDTH/2" id="HALF_WIDTH" kind="param"/>
+        <node expr="HEIGHT/2" id="HALF_HEIGHT" kind="param"/>
+        <node id="quantification_y" kind="actor">
+            <data key="graph_desc">Algo/quantification/quantification3levels.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+        </node>
+        <node id="idwt_y" kind="actor">
+            <data key="graph_desc">Algo/idwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_ll"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="data_out"/>
+        </node>
+        <node id="quantification_u" kind="actor">
+            <data key="graph_desc">Algo/quantification/quantification3levels.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+        </node>
+        <node id="quantification_v" kind="actor">
+            <data key="graph_desc">Algo/quantification/quantification3levels.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+        </node>
+        <node id="dwt_v" kind="actor">
+            <data key="graph_desc">Algo/dwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="data_in"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_ll"/>
+        </node>
+        <node id="idwt_v" kind="actor">
+            <data key="graph_desc">Algo/idwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_ll"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="data_out"/>
+        </node>
+        <node id="dwt_u" kind="actor">
+            <data key="graph_desc">Algo/dwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="data_in"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_ll"/>
+        </node>
+        <node id="dwt_y" kind="actor">
+            <data key="graph_desc">Algo/dwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="data_in"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_ll"/>
+        </node>
+        <node id="idwt_u" kind="actor">
+            <data key="graph_desc">Algo/idwt_2000.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_hl"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_lh"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_ll"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="data_out"/>
+        </node>
+        <node id="in_u" kind="src">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="output" name="in_u"/>
+        </node>
+        <node id="in_v" kind="src">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="output" name="in_v"/>
+        </node>
+        <node id="in_y" kind="src">
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="in_y"/>
+        </node>
+        <node id="out_u" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_u"/>
+        </node>
+        <node id="out_y" kind="snk">
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="out_y"/>
+        </node>
+        <node id="out_v" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_v"/>
+        </node>
+        <node id="last_level" kind="actor">
+            <data key="graph_desc">Algo/levels/waveletlevel_N_end.pi</data>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_u"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="input" name="in_v"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in_y"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_u"/>
+            <port annotation="NONE" expr="WIDTH/2*HEIGHT/2" kind="output" name="out_v"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_y"/>
+        </node>
+        <edge kind="fifo" source="dwt_u" sourceport="out_hh" target="quantification_u" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="quantification_u" sourceport="out_hh" target="idwt_u" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="quantification_u" sourceport="out_hl" target="idwt_u" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="dwt_u" sourceport="out_lh" target="quantification_u" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="quantification_u" sourceport="out_lh" target="idwt_u" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="last_level" sourceport="out_u" target="idwt_u" targetport="in_ll" type="float"/>
+        <edge kind="fifo" source="dwt_v" sourceport="out_hh" target="quantification_v" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="dwt_v" sourceport="out_lh" target="quantification_v" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="quantification_v" sourceport="out_hh" target="idwt_v" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="quantification_v" sourceport="out_hl" target="idwt_v" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="quantification_v" sourceport="out_lh" target="idwt_v" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="last_level" sourceport="out_v" target="idwt_v" targetport="in_ll" type="float"/>
+        <edge kind="fifo" source="dwt_y" sourceport="out_hh" target="quantification_y" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="dwt_u" sourceport="out_hl" target="quantification_u" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="dwt_u" sourceport="out_ll" target="last_level" targetport="in_u" type="float"/>
+        <edge kind="fifo" source="dwt_v" sourceport="out_hl" target="quantification_v" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="dwt_v" sourceport="out_ll" target="last_level" targetport="in_v" type="float"/>
+        <edge kind="fifo" source="dwt_y" sourceport="out_hl" target="quantification_y" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="dwt_y" sourceport="out_lh" target="quantification_y" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="dwt_y" sourceport="out_ll" target="last_level" targetport="in_y" type="float"/>
+        <edge kind="fifo" source="quantification_y" sourceport="out_hh" target="idwt_y" targetport="in_hh" type="float"/>
+        <edge kind="fifo" source="quantification_y" sourceport="out_hl" target="idwt_y" targetport="in_hl" type="float"/>
+        <edge kind="fifo" source="quantification_y" sourceport="out_lh" target="idwt_y" targetport="in_lh" type="float"/>
+        <edge kind="fifo" source="last_level" sourceport="out_y" target="idwt_y" targetport="in_ll" type="float"/>
+        <edge kind="fifo" source="in_u" sourceport="in_u" target="dwt_u" targetport="data_in" type="float"/>
+        <edge kind="fifo" source="in_v" sourceport="in_v" target="dwt_v" targetport="data_in" type="float"/>
+        <edge kind="fifo" source="in_y" sourceport="in_y" target="dwt_y" targetport="data_in" type="float"/>
+        <edge kind="fifo" source="idwt_u" sourceport="data_out" target="out_u" targetport="out_u" type="float"/>
+        <edge kind="fifo" source="idwt_v" sourceport="data_out" target="out_v" targetport="out_v" type="float"/>
+        <edge kind="fifo" source="idwt_y" sourceport="data_out" target="out_y" targetport="out_y" type="float"/>
+        <edge kind="dependency" source="WIDTH" target="dwt_y" targetport="WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="dwt_y" targetport="HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="quantification_y" targetport="WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="quantification_y" targetport="HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="idwt_y" targetport="WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="idwt_y" targetport="HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="in_y"/>
+        <edge kind="dependency" source="HEIGHT" target="in_y"/>
+        <edge kind="dependency" source="WIDTH" target="out_y"/>
+        <edge kind="dependency" source="HEIGHT" target="out_y"/>
+        <edge kind="dependency" source="Q_PARAM" target="New_qparam"/>
+        <edge kind="dependency" source="WIDTH" target="HALF_WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="HALF_HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="last_level" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="last_level" targetport="HEIGHT"/>
+        <edge kind="dependency" source="New_qparam" target="last_level" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="dwt_u" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="dwt_u" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="dwt_v" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="dwt_v" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_u" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_u" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_v" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_v" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="idwt_u" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="idwt_u" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="idwt_v" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="idwt_v" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="in_u"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="in_v"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_u"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_v"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="in_u"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="in_v"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_u"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_v"/>
+        <edge kind="dependency" source="Q_PARAM" target="quantification_u" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="Q_PARAM" target="quantification_v" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="Q_PARAM" target="quantification_y" targetport="Q_PARAM"/>
+    </graph>
+</graphml>

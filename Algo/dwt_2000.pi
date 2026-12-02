@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+    <graph edgedefault="directed">
+        <data key="name">dwt_2000</data>
+        <node defaultValue="240" id="WIDTH" kind="cfg_in_iface"/>
+        <node defaultValue="135" id="HEIGHT" kind="cfg_in_iface"/>
+        <node expr="HEIGHT/2" id="HALF_HEIGHT" kind="param"/>
+        <node expr="WIDTH/2" id="HALF_WIDTH" kind="param"/>
+        <node id="down_col_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_col_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*2*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="conv_row_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_row_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="conv_col_low_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_col_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="down_col_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_col">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*2*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="br_data" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_high"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_low"/>
+        </node>
+        <node id="conv_col_high_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_col_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="conv_row_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_row_low">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="data_in" kind="src">
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="data_in"/>
+        </node>
+        <node id="br_high" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_high"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_low"/>
+        </node>
+        <node id="br_low" kind="broadcast">
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="in"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_high"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="out_low"/>
+        </node>
+        <node id="conv_col_low_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_col_low">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="conv_col_high_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="conv_col_low">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="READ_ONLY" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="down_row_high_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_row_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT*2" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="down_row_high_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_row">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT*2" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="down_row_low_high" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_row_high">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT*2" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="down_row_low_low" kind="actor">
+            <data key="graph_desc">Code/include/WT_function.h</data>
+            <loop name="downsample_row">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT*2" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="out_hh" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_hh"/>
+        </node>
+        <node id="out_hl" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_hl"/>
+        </node>
+        <node id="out_lh" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_lh"/>
+        </node>
+        <node id="out_ll" kind="snk">
+            <port annotation="NONE" expr="HALF_WIDTH*HALF_HEIGHT" kind="input" name="out_ll"/>
+        </node>
+        <edge kind="fifo" source="data_in" sourceport="data_in" target="br_data" targetport="in" type="float"/>
+        <edge kind="fifo" source="br_data" sourceport="out_high" target="conv_row_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="br_data" sourceport="out_low" target="conv_row_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="conv_row_high" sourceport="output" target="down_col_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="down_col_high" sourceport="output" target="br_high" targetport="in" type="float"/>
+        <edge kind="fifo" source="conv_row_low" sourceport="output" target="down_col_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="down_col_low" sourceport="output" target="br_low" targetport="in" type="float"/>
+        <edge kind="fifo" source="br_high" sourceport="out_high" target="conv_col_high_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="br_high" sourceport="out_low" target="conv_col_high_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="br_low" sourceport="out_high" target="conv_col_low_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="br_low" sourceport="out_low" target="conv_col_low_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="conv_col_high_high" sourceport="output" target="down_row_high_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="conv_col_high_low" sourceport="output" target="down_row_high_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="conv_col_low_high" sourceport="output" target="down_row_low_high" targetport="input" type="float"/>
+        <edge kind="fifo" source="conv_col_low_low" sourceport="output" target="down_row_low_low" targetport="input" type="float"/>
+        <edge kind="fifo" source="down_row_high_high" sourceport="output" target="out_hh" targetport="out_hh" type="float"/>
+        <edge kind="fifo" source="down_row_high_low" sourceport="output" target="out_hl" targetport="out_hl" type="float"/>
+        <edge kind="fifo" source="down_row_low_high" sourceport="output" target="out_lh" targetport="out_lh" type="float"/>
+        <edge kind="fifo" source="down_row_low_low" sourceport="output" target="out_ll" targetport="out_ll" type="float"/>
+        <edge kind="dependency" source="WIDTH" target="conv_row_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="WIDTH" target="br_data" targetport="WIDTH"/>
+        <edge kind="dependency" source="WIDTH" target="data_in"/>
+        <edge kind="dependency" source="HEIGHT" target="br_data" targetport="HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="conv_row_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="down_col_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_row_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_row_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_col_high_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_col_low_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="down_col_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="br_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="br_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_col_low_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="conv_col_high_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HEIGHT" target="HALF_HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="HALF_WIDTH"/>
+        <edge kind="dependency" source="HEIGHT" target="data_in"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_col_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_col_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="br_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="br_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="conv_col_high_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="conv_col_high_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="conv_col_low_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="conv_col_low_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_row_high_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_row_high_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_row_low_high" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="down_row_low_low" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="down_row_high_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="down_row_high_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="down_row_low_high" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="down_row_low_low" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_ll"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_lh"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_hl"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="out_hh"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_hh"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_hl"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_lh"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="out_ll"/>
+    </graph>
+</graphml>

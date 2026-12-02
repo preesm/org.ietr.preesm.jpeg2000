@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+    <graph edgedefault="directed">
+        <data key="name">quantification</data>
+        <node defaultValue="352" id="WIDTH" kind="cfg_in_iface"/>
+        <node defaultValue="288" id="HEIGHT" kind="cfg_in_iface"/>
+        <node expr="HALF_WIDTH*HALF_HEIGHT" id="HALF_SIZE" kind="param"/>
+        <node expr="HEIGHT/2" id="HALF_HEIGHT" kind="param"/>
+        <node expr="WIDTH/2" id="HALF_WIDTH" kind="param"/>
+        <node id="Q_PARAM" kind="cfg_in_iface"/>
+        <node expr="0.5*Q_PARAM" id="HH_Param" kind="param"/>
+        <node expr="0.3*Q_PARAM" id="HL_Param" kind="param"/>
+        <node expr="0.1*Q_PARAM" id="LL_Param" kind="param"/>
+        <node id="out_hh" kind="snk">
+            <port annotation="NONE" expr="HALF_SIZE" kind="input" name="out_hh"/>
+        </node>
+        <node id="out_hl" kind="snk">
+            <port annotation="NONE" expr="HALF_SIZE" kind="input" name="out_hl"/>
+        </node>
+        <node id="out_lh" kind="snk">
+            <port annotation="NONE" expr="HALF_SIZE" kind="input" name="out_lh"/>
+        </node>
+        <node id="out_ll" kind="snk">
+            <port annotation="NONE" expr="HALF_SIZE" kind="input" name="out_ll"/>
+        </node>
+        <node id="in_hh" kind="src">
+            <port annotation="NONE" expr="HALF_SIZE" kind="output" name="in_hh"/>
+        </node>
+        <node id="in_ll" kind="src">
+            <port annotation="NONE" expr="HALF_SIZE" kind="output" name="in_ll"/>
+        </node>
+        <node id="in_lh" kind="src">
+            <port annotation="NONE" expr="HALF_SIZE" kind="output" name="in_lh"/>
+        </node>
+        <node id="in_hl" kind="src">
+            <port annotation="NONE" expr="HALF_SIZE" kind="output" name="in_hl"/>
+        </node>
+        <node id="quantification_hh" kind="actor">
+            <data key="graph_desc">Code/include/quantif.h</data>
+            <loop name="quantification">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="true" name="Q_PARAM" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="quantification_hl" kind="actor">
+            <data key="graph_desc">Code/include/quantif.h</data>
+            <loop name="quantification">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="true" name="Q_PARAM" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="quantification_lh" kind="actor">
+            <data key="graph_desc">Code/include/quantif.h</data>
+            <loop name="quantification">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="true" name="Q_PARAM" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <node id="quantification_ll" kind="actor">
+            <data key="graph_desc">Code/include/quantif.h</data>
+            <loop name="quantification">
+                <param direction="IN" isConfig="true" name="WIDTH" type="int"/>
+                <param direction="IN" isConfig="true" name="HEIGHT" type="int"/>
+                <param direction="IN" isConfig="true" name="Q_PARAM" type="int"/>
+                <param direction="IN" isConfig="false" name="input" type="float"/>
+                <param direction="OUT" isConfig="false" name="output" type="float"/>
+            </loop>
+            <port kind="cfg_input" name="WIDTH"/>
+            <port kind="cfg_input" name="HEIGHT"/>
+            <port kind="cfg_input" name="Q_PARAM"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="input" name="input"/>
+            <port annotation="NONE" expr="WIDTH*HEIGHT" kind="output" name="output"/>
+        </node>
+        <edge kind="fifo" source="in_hh" sourceport="in_hh" target="quantification_hh" targetport="input" type="float"/>
+        <edge kind="fifo" source="quantification_hh" sourceport="output" target="out_hh" targetport="out_hh" type="float"/>
+        <edge kind="fifo" source="in_hl" sourceport="in_hl" target="quantification_hl" targetport="input" type="float"/>
+        <edge kind="fifo" source="quantification_hl" sourceport="output" target="out_hl" targetport="out_hl" type="float"/>
+        <edge kind="fifo" source="in_lh" sourceport="in_lh" target="quantification_lh" targetport="input" type="float"/>
+        <edge kind="fifo" source="quantification_lh" sourceport="output" target="out_lh" targetport="out_lh" type="float"/>
+        <edge kind="fifo" source="in_ll" sourceport="in_ll" target="quantification_ll" targetport="input" type="float"/>
+        <edge kind="fifo" source="quantification_ll" sourceport="output" target="out_ll" targetport="out_ll" type="float"/>
+        <edge kind="dependency" source="HALF_SIZE" target="out_hh"/>
+        <edge kind="dependency" source="HALF_SIZE" target="out_hl"/>
+        <edge kind="dependency" source="HALF_SIZE" target="out_lh"/>
+        <edge kind="dependency" source="HALF_SIZE" target="out_ll"/>
+        <edge kind="dependency" source="HALF_SIZE" target="in_hh"/>
+        <edge kind="dependency" source="HALF_SIZE" target="in_hl"/>
+        <edge kind="dependency" source="HALF_SIZE" target="in_lh"/>
+        <edge kind="dependency" source="HALF_SIZE" target="in_ll"/>
+        <edge kind="dependency" source="HEIGHT" target="HALF_HEIGHT"/>
+        <edge kind="dependency" source="WIDTH" target="HALF_WIDTH"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="HALF_SIZE"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="HALF_SIZE"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_hh" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_hl" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_lh" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_HEIGHT" target="quantification_ll" targetport="HEIGHT"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_hh" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_hl" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_lh" targetport="WIDTH"/>
+        <edge kind="dependency" source="HALF_WIDTH" target="quantification_ll" targetport="WIDTH"/>
+        <edge kind="dependency" source="Q_PARAM" target="HH_Param"/>
+        <edge kind="dependency" source="Q_PARAM" target="LL_Param"/>
+        <edge kind="dependency" source="Q_PARAM" target="HL_Param"/>
+        <edge kind="dependency" source="HH_Param" target="quantification_hh" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="HL_Param" target="quantification_hl" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="HL_Param" target="quantification_lh" targetport="Q_PARAM"/>
+        <edge kind="dependency" source="LL_Param" target="quantification_ll" targetport="Q_PARAM"/>
+    </graph>
+</graphml>

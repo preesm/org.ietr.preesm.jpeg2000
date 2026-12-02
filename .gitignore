@@ -1,0 +1,6 @@
+*.diagram
+*.layout
+.vscode
+/Code/generated/
+/Code/bin
+/Algo/generated
