@@ -29,7 +29,7 @@ If we want a multilevel decomposition, the LL sub-band is decomposed again into 
 After the wavelet transform, the image is represented by wavelet coefficients distributed across the different sub-bands.
 
 Each coefficient is divided by a quantization step and rounded to an integer:
-$q = \operatorname{round}\left(\frac{c}{\Delta}\right)$  
+$q = round(\frac{c}{\Delta})$  
 
 Where:
 - `c` is the original wavelet coefficient.
